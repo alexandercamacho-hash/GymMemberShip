@@ -1,0 +1,11 @@
+# ---- FltTrack / IT 107 security baseline ----
+Options -Indexes
+
+# Never serve raw config or secret files.
+<FilesMatch "^(config\.php|config\.sample\.php|\.env)$">
+    Require all denied
+</FilesMatch>
+
+# Sensitive folders are not directly reachable from the browser.
+RewriteEngine On
+RewriteRule ^(config|includes|database|scripts|secure)/ - [R=404,L]
