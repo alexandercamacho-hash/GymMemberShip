@@ -128,6 +128,17 @@ function destroy_session(): void
     session_destroy();
 }
 
+/** Seconds for this failure count, or null when the count is not a lockout tier. */
+function lockout_seconds_for_failures(int $failures): ?int
+{
+    return match ($failures) {
+        3 => LOCKOUT_T1,
+        6 => LOCKOUT_T2,
+        9 => LOCKOUT_T3,
+        default => null,
+    };
+}
+
 /** Record a failed password/OTP/answer attempt and apply the lockout tiers + IP block. */
 function record_failed_login(string $typedUsername, ?array $user): ?int
 {
@@ -158,9 +169,8 @@ function record_failed_login(string $typedUsername, ?array $user): ?int
         $count = (int) $stmt->fetchColumn();
 
         $remaining = $count < 3 ? 3 - $count : 0;
-        $tiers = [3 => LOCKOUT_T1, 6 => LOCKOUT_T2, 9 => LOCKOUT_T3];
-        if (isset($tiers[$count])) {
-            $seconds = $tiers[$count];
+        $seconds = lockout_seconds_for_failures($count);
+        if ($seconds !== null) {
             $stmt = $pdo->prepare('UPDATE users SET locked_until = DATE_ADD(NOW(), INTERVAL :secs SECOND) WHERE id = :id');
             $stmt->bindValue(':secs', $seconds, PDO::PARAM_INT);
             $stmt->bindValue(':id', $user['id'], PDO::PARAM_INT);
