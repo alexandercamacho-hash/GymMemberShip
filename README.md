@@ -56,6 +56,13 @@ C:\xampp\secure\flttrack\config.php   real secrets, outside web root
 - Security headers are sent on every PHP page: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
 - Git: keep `config.php`, `vendor/` and logs ignored; commit only `config.sample.php`.
 
+## Submission artifacts
+
+- [Completed handout](IT107_FltTrack_Security_Handout_Completed.docx) and its [docs copy](docs/IT107_FltTrack_Security_Handout_Completed.docx): appendices A-H, filled student details, exact error messages and the UI screenshot page.
+- [UI evidence](docs/evidence/README.md): login, registration, admin dashboard, the composite image and SHA-256 checksums.
+- [Final submission checklist](docs/10-submission-checklist.md): deliverable status, manual steps, evidence map and known gaps.
+- Git: **20 commits on `main`** at this submission pass. The original 30-commit target is tracked truthfully in the checklist; no fake or backdated commits were created.
+
 ## Before the live demo
 
 - Add real Gmail credentials and real inbox addresses (see `docs/08-test-accounts.md`).
