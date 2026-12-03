@@ -40,7 +40,7 @@ function contains_all(string $text, array $needles): bool
 $required = [
     '.htaccess', '.gitignore', 'config.sample.php', 'php/bootstrap.php',
     'php/validation.php', 'php/auth.php', 'php/logging.php', 'php/encryption.php',
-    'database/gym_membership.sql', 'docs/13-testing-guide.md', 'tests/validation_test.php',
+    'database/gym_membership.sql', 'database/migrations/001_security_indexes.sql', 'docs/13-testing-guide.md', 'tests/validation_test.php',
 ];
 foreach ($required as $relative) {
     check_security('required file exists: ' . $relative, is_file($root . '/' . $relative));
@@ -76,6 +76,11 @@ foreach (['users', 'security_answers', 'otps', 'otp_resends', 'password_history'
 }
 check_security('security flags are unique per day and target', str_contains($sql, 'UNIQUE KEY uq_flag (pattern, target, flag_date)'));
 check_security('activity log has event and IP indexes', str_contains($sql, 'idx_event_time') && str_contains($sql, 'idx_ip_time'));
+check_security('security index migration exists', is_file($root . '/database/migrations/001_security_indexes.sql'));
+$migration = file_text($root . '/database/migrations/001_security_indexes.sql');
+foreach (['idx_users_locked_until', 'idx_users_status', 'idx_security_flags_date', 'idx_otps_user_purpose', 'idx_resends_user_purpose', 'idx_password_history_user', 'idx_activity_created'] as $index) {
+    check_security('index is in the base schema and migration: ' . $index, str_contains($sql, $index) && str_contains($migration, $index));
+}
 
 $badPatterns = [
     'md5(' => 'MD5 is not acceptable for passwords or OTPs',

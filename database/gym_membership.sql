@@ -348,3 +348,28 @@ INSERT INTO security_flags (pattern, target, severity, details, flag_date) VALUE
 ('OTP guessing', 'member01', 'MED', '5 wrong OTPs in 10 min', CURDATE()),
 ('Off-hours log-in', 'member02', 'LOW', '02:15 PHT', CURDATE()),
 ('IP over threshold', '10.0.0.77', 'HIGH', '15 failures, 3 usernames', CURDATE());
+
+-- -------------------------------------------------------------
+-- Performance indexes for lockout, OTP and monitoring queries.
+-- database/migrations/001_security_indexes.sql applies the same set
+-- to an existing database; keep both lists in sync.
+-- -------------------------------------------------------------
+ALTER TABLE users
+  ADD INDEX idx_users_locked_until (locked_until),
+  ADD INDEX idx_users_status (status);
+
+ALTER TABLE security_flags
+  ADD INDEX idx_security_flags_date (flag_date);
+
+ALTER TABLE otps
+  ADD INDEX idx_otps_user_purpose (id_number, purpose, created_at);
+
+ALTER TABLE otp_resends
+  ADD INDEX idx_resends_user_purpose (id_number, purpose, created_at);
+
+ALTER TABLE password_history
+  ADD INDEX idx_password_history_user (id_number, created_at);
+
+ALTER TABLE activity_log
+  ADD INDEX idx_activity_created (created_at);
+
