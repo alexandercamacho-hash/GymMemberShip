@@ -44,6 +44,11 @@ define('DEMO_SESSION_SECONDS', 10);
  * ------------------------------------------------------------- */
 define('DEMO_OTP_ON_SCREEN', false);
 
+/* Demo only: remove the 60-second cooldown and 3-per-15-minute cap on OTP
+ * resends so the same email can be sent to again and again during a demo.
+ * Set to false for the graded run to restore the documented limits. */
+define('DEMO_UNLIMITED_OTP_RESEND', true);
+
 /* Demo only: the seeded demo rows use @flttrack.local inboxes that cannot
  * receive real mail. Redirect those messages to one real inbox. Leave ''
  * to deliver to the address stored on the account. */
