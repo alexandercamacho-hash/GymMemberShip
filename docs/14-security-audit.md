@@ -14,7 +14,7 @@ account was attacked.
 | PHP syntax | `php -l` on every PHP file | Pass |
 | Validation rules | `php tests/validation_test.php` | 72 passed, 0 failed |
 | Lockout tiers | `php tests/lockout_policy_test.php` | 12 passed, 0 failed |
-| Static security baseline | `php scripts/security_check.php` | 294 passed, 0 failed |
+| Static security baseline | `php scripts/security_check.php` | 303 passed, 0 failed |
 | Response headers | `Invoke-WebRequest .../login.php` | `X-Robots-Tag: noindex, nofollow` present |
 
 ## What was verified

@@ -56,15 +56,28 @@ C:\xampp\secure\flttrack\config.php   real secrets, outside web root
 - Security headers are sent on every PHP page: `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`.
 - Git: keep `config.php`, `vendor/` and logs ignored; commit only `config.sample.php`.
 
+## Quality checks
+
+These checks need no MySQL and no SMTP:
+
+```powershell
+& 'C:\xampp\php\php.exe' tests\validation_test.php
+& 'C:\xampp\php\php.exe' tests\lockout_policy_test.php
+& 'C:\xampp\php\php.exe' scripts\security_check.php
+```
+
+GitHub Actions runs the same three commands on every push (`.github/workflows/quality.yml`). `database/gym_membership.sql` builds the schema from scratch; `database/migrations/001_security_indexes.sql` adds the same indexes to an existing database.
+
 ## Submission artifacts
 
 - [Completed handout](IT107_FltTrack_Security_Handout_Completed.docx) and its [docs copy](docs/IT107_FltTrack_Security_Handout_Completed.docx): appendices A-H, filled student details, exact error messages and the UI screenshot page.
 - [UI evidence](docs/evidence/README.md): login, registration, admin dashboard, the composite image and SHA-256 checksums.
+- [Security audit](docs/14-security-audit.md): checks performed, findings A-01 to A-07, residual risks and the pre-defense checklist.
 - [Final submission checklist](docs/10-submission-checklist.md): deliverable status, manual steps, evidence map and known gaps.
-- Git: **20 commits on `main`** at this submission pass. The original 30-commit target is tracked truthfully in the checklist; no fake or backdated commits were created.
+- Git: **35 commits on `main`** at this submission pass: the 20 original commits plus 15 real review and hardening commits. The 30-commit target is met; no fake or backdated history was created.
 
 ## Before the live demo
 
 - Add real Gmail credentials and real inbox addresses (see `docs/08-test-accounts.md`).
-- Initialise Git and make your own 30+ commits across 4 weeks; fill in the journal commit counts.
+- Keep the 35 real commits on `main`; fill in the journal with your actual work dates, not backdated entries.
 - Print/sign the System Proposal and run `docs/09-self-test-checklist.md`.
