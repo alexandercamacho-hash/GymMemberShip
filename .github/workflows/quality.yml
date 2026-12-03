@@ -1,0 +1,38 @@
+name: Quality checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    name: PHP 8.4 checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, gd
+          coverage: none
+
+      - name: Lint every PHP file
+        run: |
+          set -e
+          find . -path ./vendor -prune -o -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run validation tests
+        run: php tests/validation_test.php
+
+      - name: Run lockout policy tests
+        run: php tests/lockout_policy_test.php
+
+      - name: Run static security checks
+        run: php scripts/security_check.php
