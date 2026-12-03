@@ -87,7 +87,7 @@ function send_otp_email(string $email, string $code, int $minutes, string $purpo
     return send_mail($email, "FltTrack {$label} OTP: {$code}", $body, $username, $userId, false);
 }
 
-function send_alert_email(string $subject, string $message, ?string $username = null, ?int $userId = null): bool
+function send_alert_email(string $to, string $subject, string $message, ?string $username = null, ?int $userId = null): bool
 {
-    return send_mail(SMTP_FROM_EMAIL, $subject, email_template('Security Alert', "<p>{$message}</p>"), $username, $userId);
+    return send_mail($to, $subject, email_template('Security Alert', "<p>{$message}</p>"), $username, $userId);
 }
