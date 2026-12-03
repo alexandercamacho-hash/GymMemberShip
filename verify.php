@@ -85,10 +85,14 @@ include __DIR__ . '/php/layout_head.php';
                     <?= csrf_field() ?>
                     <input type="hidden" name="action" value="resend">
                     <button class="btn btn-outline-light" type="submit" <?= $resend['wait'] > 0 || $resend['remaining'] <= 0 ? 'disabled' : '' ?>>Resend OTP</button>
-                    <?php if ($resend['wait'] > 0): ?>
-                        <span class="countdown ms-2" data-countdown="<?= e($resend['wait']) ?>"><?= e($resend['wait']) ?>s</span>
+                    <?php if (!empty($resend['unlimited'])): ?>
+                        <span class="text-secondary small ms-2">Demo mode: unlimited resends.</span>
+                    <?php else: ?>
+                        <?php if ($resend['wait'] > 0): ?>
+                            <span class="countdown ms-2" data-countdown="<?= e($resend['wait']) ?>"><?= e($resend['wait']) ?>s</span>
+                        <?php endif; ?>
+                        <span class="text-secondary small ms-2"><?= e($resend['remaining']) ?> of 3 resends left in 15 minutes.</span>
                     <?php endif; ?>
-                    <span class="text-secondary small ms-2"><?= e($resend['remaining']) ?> of 3 resends left in 15 minutes.</span>
                 </form>
             </div>
         </div>
