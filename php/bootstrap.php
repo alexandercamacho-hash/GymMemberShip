@@ -129,3 +129,4 @@ if (session_status() === PHP_SESSION_NONE) {
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
+header('X-Robots-Tag: noindex, nofollow');
