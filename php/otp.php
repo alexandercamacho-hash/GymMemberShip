@@ -80,6 +80,10 @@ function issue_otp(string $idNumber, string $purpose, string $email, string $use
 /** 60-second cooldown, at most 3 resends per 15 minutes. */
 function resend_status(string $idNumber, string $purpose): array
 {
+    if (DEMO_UNLIMITED_OTP_RESEND) {
+        return ['wait' => 0, 'remaining' => 3, 'unlimited' => true];
+    }
+
     $stmt = db()->prepare(
         'SELECT MAX(created_at) AS last_at, COUNT(*) AS recent FROM otp_resends
          WHERE id_number = :id AND purpose = :purpose AND created_at >= DATE_SUB(NOW(), INTERVAL 15 MINUTE)'
@@ -91,7 +95,7 @@ function resend_status(string $idNumber, string $purpose): array
     if (!empty($row['last_at'])) {
         $wait = max(0, 60 - (time() - strtotime($row['last_at'])));
     }
-    return ['wait' => $wait, 'remaining' => max(0, 3 - (int) $row['recent'])];
+    return ['wait' => $wait, 'remaining' => max(0, 3 - (int) $row['recent']), 'unlimited' => false];
 }
 
 function record_resend(string $idNumber, string $purpose): void

@@ -127,19 +127,22 @@ document.addEventListener('DOMContentLoaded', () => {
         render();
     });
 
-    // Lockout countdown: reload when finished so server state decides access.
-    const lock = document.querySelector('[data-lock-until]');
-    if (lock) {
-        let remaining = parseInt(lock.dataset.lockUntil, 10);
-        const render = () => {
-            const m = Math.floor(remaining / 60);
-            const s = remaining % 60;
-            lock.textContent = m + ':' + String(s).padStart(2, '0');
-            if (remaining <= 0) { window.location.reload(); return; }
-            remaining--;
-            setTimeout(render, 1000);
-        };
-        render();
+    // Lockout countdown: keep every visible counter in sync, then reload with a GET.
+    const locks = document.querySelectorAll('[data-lock-until]');
+    if (locks.length) {
+        let remaining = parseInt(locks[0].dataset.lockUntil, 10);
+        if (!isNaN(remaining)) {
+            const render = () => {
+                locks.forEach((el) => { el.textContent = Math.max(0, remaining) + 's'; });
+                if (remaining <= 0) {
+                    window.location.replace(window.location.pathname);
+                    return;
+                }
+                remaining--;
+                setTimeout(render, 1000);
+            };
+            render();
+        }
     }
 
     // Session countdown. Demo mode closes the session even while the user clicks.

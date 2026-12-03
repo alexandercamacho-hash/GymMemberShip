@@ -45,6 +45,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = db()->prepare('SELECT email FROM users WHERE id_number = :id');
             $stmt->execute(['id' => $reset['id_number']]);
             send_alert_email(
+                SMTP_FROM_EMAIL,
                 'Your password was changed',
                 'Your FltTrack password was successfully changed at <strong>' . pht_now() . ' PHT</strong>.' .
                 '<br>IP address: <strong>' . e(client_ip()) . '</strong><br>Device: <strong>' . e(user_agent()) . '</strong>' .

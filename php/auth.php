@@ -136,6 +136,20 @@ function record_failed_login(string $typedUsername, ?array $user): ?int
     log_event('LOGIN_FAILED', $typedUsername, $user['id'] ?? null, 'Wrong username or password');
 
     if ($user) {
+        /* Start a fresh three-attempt window once the previous lock has expired.
+           Without this, a fourth failure kept failed_attempts at 3 while no lock
+           was active, so the page showed "No attempts left" with no countdown. */
+        $stmt = $pdo->prepare('SELECT failed_attempts, locked_until FROM users WHERE id = :id');
+        $stmt->execute(['id' => $user['id']]);
+        $state = $stmt->fetch() ?: ['failed_attempts' => 0, 'locked_until' => null];
+        $count = (int) $state['failed_attempts'];
+        $lockExpired = !empty($state['locked_until']) && strtotime($state['locked_until']) <= time();
+        if ($count >= 3 && (empty($state['locked_until']) || $lockExpired)) {
+            $stmt = $pdo->prepare('UPDATE users SET failed_attempts = 0, locked_until = NULL WHERE id = :id');
+            $stmt->execute(['id' => $user['id']]);
+            $count = 0;
+        }
+
         $stmt = $pdo->prepare('UPDATE users SET failed_attempts = failed_attempts + 1 WHERE id = :id');
         $stmt->execute(['id' => $user['id']]);
 
@@ -150,16 +164,21 @@ function record_failed_login(string $typedUsername, ?array $user): ?int
             $stmt = $pdo->prepare('UPDATE users SET locked_until = DATE_ADD(NOW(), INTERVAL :secs SECOND) WHERE id = :id');
             $stmt->bindValue(':secs', $seconds, PDO::PARAM_INT);
             $stmt->bindValue(':id', $user['id'], PDO::PARAM_INT);
-            $stmt->execute();
 
             log_event('LOCKOUT_TIER_' . ($count === 3 ? 1 : ($count === 6 ? 2 : 3)), $user['username'], (int) $user['id'], "$count failures; locked $seconds seconds");
             send_alert_email(
-                'Failed sign-in attempts on your account',
-                "There were <strong>$count failed sign-in attempts</strong> on your FltTrack account at <strong>" . pht_now() . ' PHT</strong>.' .
+                (string) $user['email'],
+    'Failed sign-in attempts on your account',
+                "Someone tried to log in to your FltTrack account and failed <strong>$count times</strong> at <strong>" . pht_now() . ' PHT</strong>.' .
+    "<br>The account is temporarily locked for <strong>$seconds seconds</strong>." .
                 '<br>IP address: <strong>' . e(client_ip()) . '</strong><br>Device: <strong>' . e(user_agent()) . '</strong>' .
                 '<br>If this was not you, <a href="' . e(url('forgot.php')) . '">reset your password now</a>.',
                 $user['username'], (int) $user['id']
             );
+
+            /* SMTP can take several seconds. Start the tier clock after the alert
+               so the login page always shows the full 15-second countdown. */
+            $stmt->execute();
         }
     }
 

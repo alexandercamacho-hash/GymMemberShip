@@ -319,12 +319,12 @@ $tabCount = count($tabs);
                     </div>
                     <div class="col-lg-6">
                         <label class="form-label" for="email">Email <span class="required">*</span></label>
-                        <input class="form-control" id="email" name="email" type="email" maxlength="100" value="<?= old('email') ?>" required>
+                        <input class="form-control" id="email" name="email" type="email" maxlength="100" placeholder="e.g. juan@email.com" value="<?= old('email') ?>" required>
                         <?= field_error('email', $errors) ?>
                     </div>
                     <div class="col-lg-6">
                         <label class="form-label" for="username">Username <span class="required">*</span></label>
-                        <input class="form-control" id="username" name="username" minlength="<?= MIN_USERNAME_LEN ?>" maxlength="<?= MAX_USERNAME_LEN ?>" value="<?= old('username') ?>" required>
+                        <input class="form-control" id="username" name="username" minlength="<?= MIN_USERNAME_LEN ?>" maxlength="<?= MAX_USERNAME_LEN ?>" placeholder="e.g. juandelacruz01" value="<?= old('username') ?>" required>
                         <small class="form-text"><?= MIN_USERNAME_LEN ?>–<?= MAX_USERNAME_LEN ?> characters, letters and digits, starts with a letter.</small>
                         <span id="username-result" class="field-error"></span>
                         <?= field_error('username', $errors) ?>
@@ -332,7 +332,7 @@ $tabCount = count($tabs);
                     <div class="col-lg-6">
                         <label class="form-label" for="password">Password <span class="required">*</span></label>
                         <div class="input-group">
-                            <input class="form-control" id="password" name="password" type="password" minlength="<?= MIN_PASSWORD_LEN ?>" maxlength="64" data-password-min="<?= MIN_PASSWORD_LEN ?>" required>
+                            <input class="form-control" id="password" name="password" type="password" minlength="<?= MIN_PASSWORD_LEN ?>" maxlength="64" placeholder="Create a strong password" data-password-min="<?= MIN_PASSWORD_LEN ?>" required>
                             <button class="btn btn-outline-light eye-toggle" type="button" data-toggle-password="password" aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye"></i></button>
                         </div>
                         <div class="strength-bar"><span id="strength-bar"></span></div>
@@ -343,7 +343,7 @@ $tabCount = count($tabs);
                     <div class="col-lg-6">
                         <label class="form-label" for="repassword">Re-enter Password <span class="required">*</span></label>
                         <div class="input-group">
-                            <input class="form-control" id="repassword" name="repassword" type="password" required>
+                            <input class="form-control" id="repassword" name="repassword" type="password" placeholder="Re-enter your password" required>
                             <button class="btn btn-outline-light eye-toggle" type="button" data-toggle-password="repassword" aria-label="Show password" aria-pressed="false" title="Show password"><i class="bi bi-eye"></i></button>
                         </div>
                         <?= field_error('repassword', $errors) ?>
@@ -356,7 +356,7 @@ $tabCount = count($tabs);
                 <div class="row g-3">
                     <div class="col-lg-6">
                         <label class="form-label" for="first_name">First Name <span class="required">*</span></label>
-                        <input class="form-control" id="first_name" name="first_name" maxlength="<?= MAX_NAME_LEN ?>" value="<?= old('first_name') ?>" required>
+                        <input class="form-control" id="first_name" name="first_name" maxlength="<?= MAX_NAME_LEN ?>" placeholder="e.g. Juan" value="<?= old('first_name') ?>" required>
                         <?= field_error('first_name', $errors) ?>
                     </div>
                     <div class="col-lg-6">
@@ -370,7 +370,7 @@ $tabCount = count($tabs);
                     </div>
                     <div class="col-lg-6">
                         <label class="form-label" for="family_name">Family Name <span class="required">*</span></label>
-                        <input class="form-control" id="family_name" name="family_name" maxlength="<?= MAX_NAME_LEN ?>" value="<?= old('family_name') ?>" required>
+                        <input class="form-control" id="family_name" name="family_name" maxlength="<?= MAX_NAME_LEN ?>" placeholder="e.g. Dela Cruz" value="<?= old('family_name') ?>" required>
                         <?= field_error('family_name', $errors) ?>
                     </div>
                     <div class="col-lg-6">
@@ -385,17 +385,17 @@ $tabCount = count($tabs);
                     </div>
                     <div class="col-lg-6">
                         <label class="form-label" for="extension_other">If Other, specify <span class="optional">optional</span></label>
-                        <input class="form-control" id="extension_other" name="extension_other" value="<?= old('extension_other') ?>">
+                        <input class="form-control" id="extension_other" name="extension_other" placeholder="e.g. III" value="<?= old('extension_other') ?>">
                         <?= field_error('extension_other', $errors) ?>
                     </div>
                     <div class="col-lg-3">
                         <label class="form-label" for="birthdate">Birthdate <span class="required">*</span></label>
-                        <input class="form-control" id="birthdate" name="birthdate" type="date" value="<?= old('birthdate') ?>" required>
+                        <input class="form-control" id="birthdate" name="birthdate" type="date" placeholder="YYYY-MM-DD" value="<?= old('birthdate') ?>" required>
                         <?= field_error('birthdate', $errors) ?>
                     </div>
                     <div class="col-lg-3">
                         <label class="form-label" for="age">Age <span class="required">*</span></label>
-                        <input class="form-control" id="age" name="age" readonly value="<?= old('age') ?>">
+                        <input class="form-control" id="age" name="age" readonly placeholder="Auto-computed" value="<?= old('age') ?>">
                     </div>
                 </div>
             </section>
@@ -405,32 +405,32 @@ $tabCount = count($tabs);
                 <div class="row g-3">
                     <div class="col-lg-4">
                         <label class="form-label" for="purok">Purok / Street <span class="required">*</span></label>
-                        <input class="form-control" id="purok" name="purok" value="<?= old('purok') ?>" required>
+                        <input class="form-control" id="purok" name="purok" placeholder="e.g. Purok 3, Mabini St." value="<?= old('purok') ?>" required>
                         <?= field_error('purok', $errors) ?>
                     </div>
                     <div class="col-lg-4">
                         <label class="form-label" for="barangay">Barangay <span class="required">*</span></label>
-                        <input class="form-control" id="barangay" name="barangay" value="<?= old('barangay') ?>" required>
+                        <input class="form-control" id="barangay" name="barangay" placeholder="e.g. Barangay Poblacion" value="<?= old('barangay') ?>" required>
                         <?= field_error('barangay', $errors) ?>
                     </div>
                     <div class="col-lg-4">
                         <label class="form-label" for="city">Municipality / City <span class="required">*</span></label>
-                        <input class="form-control" id="city" name="city" value="<?= old('city') ?>" required>
+                        <input class="form-control" id="city" name="city" placeholder="e.g. Cabadbaran City" value="<?= old('city') ?>" required>
                         <?= field_error('city', $errors) ?>
                     </div>
                     <div class="col-lg-4">
                         <label class="form-label" for="province">Province <span class="required">*</span></label>
-                        <input class="form-control" id="province" name="province" value="<?= old('province') ?>" required>
+                        <input class="form-control" id="province" name="province" placeholder="e.g. Agusan del Norte" value="<?= old('province') ?>" required>
                         <?= field_error('province', $errors) ?>
                     </div>
                     <div class="col-lg-4">
                         <label class="form-label" for="country">Country <span class="required">*</span></label>
-                        <input class="form-control" id="country" name="country" value="<?= old('country') ?>" required>
+                        <input class="form-control" id="country" name="country" placeholder="e.g. Philippines" value="<?= old('country') ?>" required>
                         <?= field_error('country', $errors) ?>
                     </div>
                     <div class="col-lg-4">
                         <label class="form-label" for="zip">ZIP Code <span class="required">*</span></label>
-                        <input class="form-control" id="zip" name="zip" maxlength="4" value="<?= old('zip') ?>" required>
+                        <input class="form-control" id="zip" name="zip" maxlength="4" placeholder="e.g. 8600" value="<?= old('zip') ?>" required>
                         <?= field_error('zip', $errors) ?>
                     </div>
                 </div>
@@ -456,17 +456,17 @@ $tabCount = count($tabs);
                     </div>
                     <div class="col-lg-6 col-xxl-3">
                         <label class="form-label" for="membership_start_date">Membership Start Date <span class="required">*</span></label>
-                        <input class="form-control" id="membership_start_date" name="membership_start_date" type="date" value="<?= old('membership_start_date') ?>" required>
+                        <input class="form-control" id="membership_start_date" name="membership_start_date" type="date" placeholder="YYYY-MM-DD" value="<?= old('membership_start_date') ?>" required>
                         <?= field_error('membership_start_date', $errors) ?>
                     </div>
                     <div class="col-lg-6 col-xxl-3">
                         <label class="form-label" for="fitness_goals">Fitness Goals <span class="optional">optional</span></label>
-                        <input class="form-control" id="fitness_goals" name="fitness_goals" maxlength="100" value="<?= old('fitness_goals') ?>">
+                        <input class="form-control" id="fitness_goals" name="fitness_goals" maxlength="100" placeholder="e.g. Weight loss, build strength" value="<?= old('fitness_goals') ?>">
                         <?= field_error('fitness_goals', $errors) ?>
                     </div>
                     <div class="col-12">
                         <label class="form-label" for="medical_notes">Medical Notes <span class="optional">optional</span></label>
-                        <textarea class="form-control" id="medical_notes" name="medical_notes" rows="2" maxlength="300"><?= old('medical_notes') ?></textarea>
+                        <textarea class="form-control" id="medical_notes" name="medical_notes" rows="2" maxlength="300" placeholder="e.g. Asthma, knee injury"><?= old('medical_notes') ?></textarea>
                         <small class="text-secondary">Encrypted at rest with AES-256.</small>
                         <?= field_error('medical_notes', $errors) ?>
                     </div>
@@ -490,12 +490,12 @@ $tabCount = count($tabs);
                         </div>
                         <div class="col-lg-4">
                             <label class="form-label" for="answer_<?= $letter ?>">Your Answer <span class="required">*</span></label>
-                            <input class="form-control" id="answer_<?= $letter ?>" name="answer_<?= $letter ?>" value="<?= old('answer_' . $letter) ?>" required>
+                            <input class="form-control" id="answer_<?= $letter ?>" name="answer_<?= $letter ?>" placeholder="Your answer" value="<?= old('answer_' . $letter) ?>" required>
                             <?= field_error('answer_' . $letter, $errors) ?>
                         </div>
                         <div class="col-lg-4">
                             <label class="form-label" for="confirm_answer_<?= $letter ?>">Re-enter Answer <span class="required">*</span></label>
-                            <input class="form-control" id="confirm_answer_<?= $letter ?>" name="confirm_answer_<?= $letter ?>" value="<?= old('confirm_answer_' . $letter) ?>" required>
+                            <input class="form-control" id="confirm_answer_<?= $letter ?>" name="confirm_answer_<?= $letter ?>" placeholder="Re-enter your answer" value="<?= old('confirm_answer_' . $letter) ?>" required>
                             <?= field_error('confirm_answer_' . $letter, $errors) ?>
                         </div>
                     </div>
@@ -510,7 +510,7 @@ $tabCount = count($tabs);
                             <img data-captcha-image src="<?= e(url('captcha.php')) ?>" alt="CAPTCHA image">
                             <div class="flex-grow-1">
                                 <label class="form-label" for="captcha">Type the characters <span class="required">*</span></label>
-                                <input class="form-control" data-captcha-input id="captcha" name="captcha" autocomplete="off" required>
+                                <input class="form-control" data-captcha-input id="captcha" name="captcha" placeholder="Enter the characters shown" autocomplete="off" required>
                                 <button class="btn btn-link btn-sm p-0 mt-1" type="button" data-captcha-refresh><i class="bi bi-arrow-clockwise"></i> New image</button>
                             </div>
                         </div>
