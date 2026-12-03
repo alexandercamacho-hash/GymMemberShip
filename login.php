@@ -63,6 +63,8 @@ if ($lockedFor > 0) {
 }
 $forgotVisible = session_failure_count() >= FORGOT_LINK_FAILURES;
 
+$attemptNo = $lockedFor > 0 ? 3 : max(0, min(3, 3 - (int) ($attemptsLeft ?? 3)));
+
 $pageTitle = 'Log-in';
 $headerMode = 'login';
 $loginLayout = true;
@@ -98,14 +100,34 @@ include __DIR__ . '/php/layout_head.php';
                 <?php if ($error): ?>
                     <div class="alert alert-danger d-flex align-items-start gap-2" role="alert">
                         <i class="bi bi-shield-exclamation fs-5 lh-1"></i>
-                        <div>
+                        <div class="flex-grow-1">
                             <strong><?= e($error) ?></strong>
-                            <?php if ($lockedFor > 0): ?>
-                                <div class="small mt-1">Account locked. Try again in
-                                    <span class="countdown" data-lock-until="<?= e($lockedFor) ?>"><?= e($lockedFor) ?>s</span>.
+                            <?php if ($lockedFor > 0 || $attemptsLeft !== null): ?>
+                                <div class="login-attempt-status">
+                                    <div class="login-attempt-message">
+                                        <i class="bi <?= $lockedFor > 0 ? 'bi-lock-fill' : 'bi-exclamation-triangle-fill' ?>" aria-hidden="true"></i>
+                                        <span>
+                                            <strong>Attempt <?= (int) $attemptNo ?> of 3</strong>
+                                            <?php if ($lockedFor > 0): ?>
+                                                <span class="login-attempt-sub">Account locked. Try again in
+                                                    <strong><span class="countdown" data-lock-until="<?= e($lockedFor) ?>" aria-live="off"><?= e($lockedFor) ?>s</span></strong>.
+                                                </span>
+                                            <?php elseif ($attemptsLeft !== null && $attemptsLeft > 0): ?>
+                                                <span class="login-attempt-sub"><?= (int) $attemptsLeft ?> attempt<?= $attemptsLeft === 1 ? '' : 's' ?> left before the account locks for <?= (int) LOCKOUT_T1 ?> seconds.</span>
+                                            <?php else: ?>
+                                                <span class="login-attempt-sub">No attempts left. The account is temporarily locked.</span>
+                                            <?php endif; ?>
+                                        </span>
+                                    </div>
+                                    <div class="login-attempt-meter" role="img" aria-label="Attempt <?= (int) $attemptNo ?> of 3">
+                                        <span class="login-attempt-dots" aria-hidden="true">
+                                            <?php for ($i = 1; $i <= 3; $i++): ?>
+                                                <span<?= $i <= $attemptNo ? ' class="is-on"' : '' ?>></span>
+                                            <?php endfor; ?>
+                                        </span>
+                                        <span class="login-attempt-count" aria-hidden="true"><?= (int) $attemptNo ?>/3</span>
+                                    </div>
                                 </div>
-                            <?php elseif ($attemptsLeft !== null && $attemptsLeft > 0): ?>
-                                <div class="small mt-1"><strong><?= (int) $attemptsLeft ?></strong> attempt<?= $attemptsLeft === 1 ? '' : 's' ?> left before the account is locked.</div>
                             <?php endif; ?>
                         </div>
                     </div>
